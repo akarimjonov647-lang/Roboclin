@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBOCLIN | Aqlli Robot Changyutgichlar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:Inter,sans-serif;background:#eef2f7;color:#0f172a;overflow-x:hidden}
+.grid-bg{background-size:40px 40px;background-image:linear-gradient(to right,rgba(15,23,42,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(8,145,178,.04) 1px,transparent 1px)}
+.card{background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 12px 32px -18px rgba(15,23,42,.14);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(8,145,178,.45)}
+.grad{background:linear-gradient(95deg,#0f172a,#0891b2 55%,#4f46e5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cta{background:linear-gradient(135deg,#0891b2,#4f46e5);color:#fff;box-shadow:0 10px 24px -8px rgba(8,145,178,.45)}
+.nav.active{background:rgba(8,145,178,.12);border-color:rgba(8,145,178,.4);color:#0e7490}
+.glass{background:rgba(226,232,240,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(15,23,42,.14)}
+</style>
+</head>
+<body class="grid-bg min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-40 glass">
+ <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+  <button onclick="go('home')" class="flex items-center gap-3 text-left">
+   <svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0" fill="none"><defs><linearGradient id="lg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0891B2"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#fff" stroke="url(#lg)" stroke-width="2.6"/><polygon points="21,44 21,20 35,20 41,24.5 41,30.5 36.5,33.5 42,44 36.2,44 31.5,34.2 26.8,34.2 26.8,44" fill="url(#lg)"/><polygon points="26.8,24.5 34.2,24.5 36.2,26.2 36.2,29.2 34.2,30.2 26.8,30.2" fill="#fff"/><polygon points="45,37 49,41 45,45 41,41" fill="#4F46E5"/></svg>
+   <span><span class="text-2xl font-black tracking-wider block leading-none">ROBO<span class="grad">CLIN</span></span><span class="text-[10px] tracking-[0.22em] text-cyan-700 font-bold block mt-1">SMART FLOOR SYSTEMS</span></span>
+  </button>
+  <nav class="hidden lg:flex gap-1.5" id="nav">
+   <button data-n="home" onclick="go('home')" class="nav active px-3.5 py-2 rounded-xl text-sm font-semibold border border-transparent">Asosiy</button>
+   <button data-n="about" onclick="go('about')" class="nav px-3.5 py-2 rounded-xl text-sm font-semibold border border-transparent">Biz haqimizda</button>
+   <button data-n="products" onclick="go('products')" class="nav px-3.5 py-2 rounded-xl text-sm font-semibold border border-transparent">Mahsulotlar</button>
+   <button data-n="installment" onclick="go('installment')" class="nav px-3.5 py-2 rounded-xl text-sm font-semibold border border-transparent">Bo'lib to'lash</button>
+   <button data-n="contact" onclick="go('contact')" class="nav px-3.5 py-2 rounded-xl text-sm font-semibold border border-transparent">Aloqaga chiqish</button>
+   <button onclick="openAbout()" class="ml-1 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">Karta</button>
+  </nav>
+  <button onclick="document.getElementById('mnav').classList.toggle('hidden')" class="lg:hidden p-2.5 rounded-xl bg-white border border-slate-200" aria-label="Menyu">☰</button>
+ </div>
+ <div id="mnav" class="hidden lg:hidden px-4 pb-3 space-y-1">
+  <button onclick="go('home');mn()" class="block w-full text-left px-4 py-2 rounded-xl text-sm font-semibold hover:bg-cyan-50">Asosiy</button>
+  <button onclick="go('about');mn()" class="block w-full text-left px-4 py-2 rounded-xl text-sm font-semibold hover:bg-cyan-50">Biz haqimizda</button>
+  <button onclick="go('products');mn()" class="block w-full text-left px-4 py-2 rounded-xl text-sm font-semibold hover:bg-cyan-50">Mahsulotlar</button>
+  <button onclick="go('installment');mn()" class="block w-full text-left px-4 py-2 rounded-xl text-sm font-semibold hover:bg-cyan-50">Bo'lib to'lash</button>
+  <button onclick="go('contact');mn()" class="block w-full text-left px-4 py-2 rounded-xl text-sm font-semibold hover:bg-cyan-50">Aloqaga chiqish</button>
+ </div>
+</header>
+
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+
+<section id="s-home" class="sec space-y-8">
+ <div class="card rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+  <div class="lg:col-span-7 space-y-5">
+   <h1 class="text-3xl sm:text-5xl font-black leading-tight">Har kuni mukammal <span class="grad">toza pollar</span></h1>
+   <p class="text-slate-600 max-w-2xl">Roboclin robot changyutgichlari lazer skanerlash, barqaror so'rish bosimi va avtomatik quvvatlash orqali uyingiz va ofisingiz tozaligini saqlaydi.</p>
+   <div class="flex flex-wrap gap-3">
+    <button onclick="go('products')" class="px-5 py-3 rounded-xl cta text-sm font-bold">Mahsulotlar</button>
+    <button onclick="go('installment')" class="px-5 py-3 rounded-xl bg-slate-100 border border-slate-200 text-sm font-semibold">Bo'lib to'lash</button>
+   </div>
+  </div>
+  <div class="lg:col-span-5">
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 min-h-[240px] flex items-center justify-center overflow-hidden">
+    <img src="./image copy.png" alt="Roboclin" class="max-h-72 w-auto object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <code style="display:none" class="text-xs text-slate-600">./image copy.png</code>
+   </div>
+  </div>
+ </div>
+
+ <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="card rounded-2xl p-5"><h2 class="font-extrabold">LiDAR navigatsiya</h2><p class="text-xs text-slate-600 mt-1">Xonalarni tez aniqlab, tartibli yo'nalishda harakatlanadi.</p></div>
+  <div class="card rounded-2xl p-5"><h2 class="font-extrabold">Kuchli so'rish</h2><p class="text-xs text-slate-600 mt-1">Mayda chang va gilamdagi zarralarni chuqur tortadi.</p></div>
+  <div class="card rounded-2xl p-5"><h2 class="font-extrabold">Avtonom quvvatlash</h2><p class="text-xs text-slate-600 mt-1">Quvvat kamayganda bazaga qaytib, keyin ishni davom ettiradi.</p></div>
+  <div class="card rounded-2xl p-5"><h2 class="font-extrabold">Tovushsiz rejim</h2><p class="text-xs text-slate-600 mt-1">Kechqurun ham ortiqcha shovqinsiz ishlaydi.</p></div>
+ </div>
+
+ <div class="card rounded-3xl p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+  <div class="lg:col-span-5 space-y-3">
+   <h2 class="text-2xl font-black">Rejimni sinab ko'ring</h2>
+   <div class="flex gap-2" id="modes">
+    <button data-m="auto" onclick="mode('auto')" class="px-3.5 py-2 rounded-xl text-xs font-bold">Auto</button>
+    <button data-m="turbo" onclick="mode('turbo')" class="px-3.5 py-2 rounded-xl text-xs font-bold">Turbo</button>
+    <button data-m="quiet" onclick="mode('quiet')" class="px-3.5 py-2 rounded-xl text-xs font-bold">Quiet</button>
+   </div>
+  </div>
+  <div class="lg:col-span-7 rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+   <div class="grid grid-cols-3 gap-3 text-center">
+    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">So'rish</div><div id="pSuc" class="font-black text-cyan-700"></div></div>
+    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Shovqin</div><div id="pNoi" class="font-black text-indigo-700"></div></div>
+    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Vaqt</div><div id="pTim" class="font-black"></div></div>
+   </div>
+   <p id="pDesc" class="text-xs text-slate-600"></p>
+   <div class="flex flex-wrap gap-2">
+    <button onclick="go('products')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-cyan-800">Modellarga o'tish</button>
+    <button onclick="go('contact')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-indigo-800">Aloqaga chiqish</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="card rounded-3xl p-6 sm:p-8 space-y-5">
+  <div class="border-b border-slate-200 pb-3"><h2 class="text-2xl font-black">3 qadamda oson boshqaruv</h2><p class="text-xs text-slate-500">Tezkor sozlash va kundalik nazorat</p></div>
+  <div class="grid md:grid-cols-3 gap-4">
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><span class="inline-flex w-7 h-7 items-center justify-center rounded-lg bg-cyan-100 text-cyan-800 text-xs font-black">1</span><h3 class="font-extrabold mt-2">Xarita chizish</h3><p class="text-xs text-slate-600 mt-1">Birinchi ishga tushirishda xonalar xaritasini yaratadi va zonalarga ajratadi.</p></div>
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><span class="inline-flex w-7 h-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-800 text-xs font-black">2</span><h3 class="font-extrabold mt-2">Jadval sozlash</h3><p class="text-xs text-slate-600 mt-1">Qulay kun va soatlarni belgilab, tozalash rejimini oldindan tanlang.</p></div>
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><span class="inline-flex w-7 h-7 items-center justify-center rounded-lg bg-cyan-100 text-cyan-800 text-xs font-black">3</span><h3 class="font-extrabold mt-2">Avtomatik tozalash</h3><p class="text-xs text-slate-600 mt-1">Qurilma barcha xonalarni aylanib chiqadi va yakunini bildiradi.</p></div>
+  </div>
+ </div>
+
+ <div class="grid lg:grid-cols-2 gap-6">
+  <div class="card rounded-3xl p-6 space-y-3">
+   <h2 class="text-xl font-black">Nima uchun Roboclin?</h2>
+   <ul class="text-sm text-slate-600">
+    <li class="flex justify-between py-2 border-b border-slate-100"><span>Chang va mayda zarralarni yig'ish</span><b class="text-cyan-700">Yuqori</b></li>
+    <li class="flex justify-between py-2 border-b border-slate-100"><span>Gilam va qattiq pol o'rtasida moslashuv</span><b class="text-indigo-700">Avtomatik</b></li>
+    <li class="flex justify-between py-2"><span>Rasmiy kafolat va servis</span><b>2 Yil</b></li>
+   </ul>
+  </div>
+  <div class="card rounded-3xl p-6 flex flex-col justify-between gap-4">
+   <div><h2 class="text-xl font-black">Tezkor maslahat va bog'lanish</h2><p class="text-sm text-slate-600 mt-1">Model tanlash, naqd xarid yoki bo'lib to'lash bo'yicha to'g'ridan-to'g'ri bog'lanishingiz mumkin.</p></div>
+   <div class="flex flex-wrap gap-2">
+    <a href="tel:+998954177989" class="px-4 py-2.5 rounded-xl cta text-xs font-bold">954177989</a>
+    <a href="https://t.me/Bekw_72" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-cyan-800">Telegram @Bekw_72</a>
+    <a href="https://instagram.com/bek04041312" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-indigo-800">Instagram @bek04041312</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="s-about" class="sec hidden space-y-6">
+ <h2 class="text-3xl font-black grad">Biz haqimizda</h2>
+ <div class="card rounded-3xl p-6 sm:p-8 space-y-4">
+  <h3 class="text-xl font-black">Roboclin: ishonchli aqlli tozalash texnikasi</h3>
+  <p class="text-sm text-slate-600">Uy va ofislar uchun zamonaviy robot changyutgichlar, rasmiy 2 yillik kafolat va servis xizmati.</p>
+  <div class="grid md:grid-cols-2 gap-4">
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><h4 class="font-extrabold">2 yillik kafolat</h4><p class="text-sm text-slate-600 mt-1">Filtr, cho'tka va original detallar doim mavjud.</p></div>
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5"><h4 class="font-extrabold">Servis markazi</h4><p class="text-sm text-slate-600 mt-1">Diagnostika, sozlash va tezkor yordam.</p></div>
+  </div>
+  <div class="grid sm:grid-cols-3 gap-4" id="stats">
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4"><div class="flex justify-between text-xs font-bold text-slate-600"><span>Mijozlar mamnunligi</span><b class="text-lg text-cyan-700">0%</b></div><div class="h-2 mt-2 rounded-full bg-slate-200 overflow-hidden"><div data-w="99" class="bar h-full w-0 rounded-full cta" style="transition:width .8s"></div></div></div>
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4"><div class="flex justify-between text-xs font-bold text-slate-600"><span>Kafolat qamrovi</span><b class="text-lg text-indigo-700">0%</b></div><div class="h-2 mt-2 rounded-full bg-slate-200 overflow-hidden"><div data-w="100" class="bar h-full w-0 rounded-full cta" style="transition:width .8s"></div></div></div>
+   <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4"><div class="flex justify-between text-xs font-bold text-slate-600"><span>Servis tezkorligi</span><b class="text-lg text-cyan-800">0%</b></div><div class="h-2 mt-2 rounded-full bg-slate-200 overflow-hidden"><div data-w="97" class="bar h-full w-0 rounded-full cta" style="transition:width .8s"></div></div></div>
+  </div>
+  <div class="flex gap-2"><button onclick="go('contact')" class="px-4 py-2.5 rounded-xl cta text-sm font-bold">Aloqaga chiqish</button><button onclick="openAbout()" class="px-4 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-sm font-bold">Karta ko'rinishida ochish</button></div>
+ </div>
+</section>
+
+<section id="s-products" class="sec hidden space-y-6">
+ <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+  <h2 class="text-3xl font-black grad">Mahsulotlar</h2>
+  <div class="flex flex-wrap gap-2 items-center">
+   <div id="cats" class="flex gap-1.5"></div>
+   <select id="sort" onchange="renderCatalog()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+    <option value="d">Tartib: Standart</option><option value="a">Narx: Arzonidan</option><option value="z">Narx: Qimmatidan</option>
+   </select>
+  </div>
+ </div>
+ <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</section>
+
+<section id="s-installment" class="sec hidden space-y-6">
+ <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+  <h2 class="text-3xl font-black grad">Bo'lib to'lash</h2>
+  <select id="planModel" onchange="renderPlans()" class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold"></select>
+ </div>
+ <div id="plans" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+ <div class="card rounded-3xl p-6 grid lg:grid-cols-12 gap-6 items-center">
+  <div class="lg:col-span-7 space-y-1">
+   <h3 id="sTitle" class="text-xl font-black"></h3>
+   <p class="text-sm text-slate-600">Jami summa: <strong id="sTotal"></strong></p>
+  </div>
+  <div class="lg:col-span-5 rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2">
+   <div class="text-xs text-slate-500">Oylik to'lov:</div>
+   <div id="sMonthly" class="text-3xl font-black grad"></div>
+   <button onclick="go('contact')" class="w-full py-2.5 rounded-xl cta text-sm font-bold">Bog'lanish</button>
+  </div>
+ </div>
+</section>
+
+<section id="s-contact" class="sec hidden space-y-6">
+ <h2 class="text-3xl font-black grad">Aloqaga chiqish</h2>
+ <div class="grid md:grid-cols-2 gap-5">
+  <div class="card rounded-2xl p-5 space-y-2"><div class="text-xs font-bold text-cyan-700">Telefon</div><a href="tel:+998954177989" class="text-2xl font-black block">954177989</a><div class="flex gap-2"><a href="tel:+998954177989" class="px-3.5 py-2 rounded-xl cta text-xs font-bold">Qo'ng'iroq qilish</a><button onclick="copyVal('954177989','Raqam nusxalandi!')" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold">Nusxalash</button></div></div>
+  <div class="card rounded-2xl p-5 space-y-2"><div class="text-xs font-bold text-indigo-700">Elektron pochta</div><a href="mailto:info@roboclin.uz" class="text-xl font-black block">info@roboclin.uz</a><div class="flex gap-2"><a href="mailto:info@roboclin.uz" class="px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">Email yuborish</a><button onclick="copyVal('info@roboclin.uz','Email nusxalandi!')" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold">Nusxalash</button></div></div>
+  <a href="https://t.me/Bekw_72" target="_blank" rel="noopener" class="card rounded-2xl p-5"><div class="text-xs font-bold text-cyan-700">Telegram</div><div class="text-lg font-black">@Bekw_72</div></a>
+  <a href="https://instagram.com/bek04041312" target="_blank" rel="noopener" class="card rounded-2xl p-5"><div class="text-xs font-bold text-indigo-700">Instagram</div><div class="text-lg font-black">@bek04041312</div></a>
+ </div>
+ <form onsubmit="send(event)" class="card rounded-3xl p-6 space-y-4">
+  <h3 class="text-lg font-black">Xabar qoldirish</h3>
+  <div class="grid sm:grid-cols-2 gap-4">
+   <input id="cName" required placeholder="Ismingiz" class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+   <input id="cPhone" required placeholder="Telefon raqamingiz" class="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+  </div>
+  <textarea id="cMsg" rows="3" required placeholder="Xabaringizni yozing..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm"></textarea>
+  <button class="px-5 py-2.5 rounded-xl cta text-sm font-bold">Telegramga yuborish</button>
+ </form>
+</section>
+</main>
+
+<footer class="glass mt-10">
+ <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-600">
+  <b class="text-slate-900">ROBOCLIN © 2026</b>
+  <span>954177989 · info@roboclin.uz · @Bekw_72</span>
+ </div>
+</footer>
+
+<div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50">
+ <div class="card rounded-3xl max-w-md w-full p-6 relative space-y-4">
+  <button onclick="closeAbout()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100" aria-label="Yopish">✕</button>
+  <h3 class="text-xl font-black">ROBOCLIN</h3>
+  <p class="text-sm text-slate-600">Rasmiy 2 yillik kafolat, servis markazi va qulay tozalash texnologiyalari.</p>
+  <div class="grid grid-cols-2 gap-3 text-center">
+   <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-lg font-black text-cyan-700">2 Yil</div><div class="text-[11px] text-slate-500">Kafolat</div></div>
+   <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-lg font-black text-indigo-700">Servis</div><div class="text-[11px] text-slate-500">Texnik markaz</div></div>
+  </div>
+  <div class="flex gap-2">
+   <button onclick="closeAbout();go('about')" class="flex-1 py-2.5 rounded-xl cta text-xs font-bold">Batafsil</button>
+   <button onclick="closeAbout();go('contact')" class="flex-1 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold">Aloqaga chiqish</button>
+  </div>
+ </div>
+</div>
+
+<div id="notice" class="fixed bottom-6 right-6 z-50 hidden px-4 py-3 rounded-2xl glass border border-cyan-300 text-sm font-bold shadow-xl"></div>
+
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/50">
+ <div class="card rounded-3xl max-w-md w-full p-6 relative space-y-3">
+  <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100" aria-label="Yopish">✕</button>
+  <img id="mImg" class="w-full h-48 object-contain rounded-xl bg-slate-50" alt="">
+  <h3 id="mTitle" class="text-xl font-black"></h3>
+  <p id="mDesc" class="text-sm text-slate-600"></p>
+  <div class="grid grid-cols-2 gap-2 text-xs">
+   <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Batareya</span><b id="mBat"></b></div>
+   <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Navigatsiya</span><b id="mNav"></b></div>
+  </div>
+  <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+   <div><div class="text-[10px] font-bold text-emerald-700">Faqat naqd</div><div id="mPrice" class="text-lg font-black"></div></div>
+   <button onclick="closeModal();go('contact')" class="px-4 py-2 rounded-xl cta text-xs font-bold">Buyurtma</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const base=[
+{id:1,name:'Roboclin S9',cat:'Aqlli',d:'7 500 Pa · LiDAR xarita',bat:'180 daq',nav:'360° LiDAR',price:5400000,img:'image copy.png'},
+{id:2,name:'Roboclin M5',cat:'Kompak',d:'5 500 Pa · Ixcham korpus',bat:'145 daq',nav:'Gyro + Sensor',price:4200000,img:'image copy.png'},
+{id:3,name:'Roboclin X1 Pro',cat:'Premium',d:'10 000 Pa · Kuchli rejim',bat:'210 daq',nav:'LiDAR + AI',price:6800000,img:'image copy.png'},
+{id:4,name:'Roboclin Lite C2',cat:'Kompak',d:'4 200 Pa · Kundalik tozalik',bat:'120 daq',nav:'Aqlli yo\'nalish',price:3650000,img:'image copy.png'},
+{id:5,name:'Roboclin Aqua V7',cat:'Aqlli',d:'6 800 Pa · Quruq va nam',bat:'170 daq',nav:'Lazer skaner',price:6150000,img:'image copy.png'},
+{id:6,name:'Roboclin Ultra Max',cat:'Premium',d:'12 000 Pa · Maksimal quvvat',bat:'240 daq',nav:'Dual LiDAR',price:7900000,img:'image copy.png'}];
+// admin.html o'zgartirgan narx/rasmlar
+let ov={};try{ov=JSON.parse(localStorage.getItem('roboclin_overrides')||'{}')}catch(e){}
+const items=base.map(p=>Object.assign({},p,ov[p.id]||{}));
+const plansDef=[[3,0],[6,.04],[12,.08],[24,.16]];
+const modes={
+auto:['6 500 Pa','58 dB','165 daq','Muvozanatli kundalik tozalash.'],
+turbo:['11 000 Pa','67 dB','115 daq','Maksimal so\'rish: gilam va kirlangan joylar uchun.'],
+quiet:['3 800 Pa','51 dB','210 daq','Past shovqinli, tinch rejim.']};
+let cat='Barchasi',months=12;
+const $=id=>document.getElementById(id);
+const money=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' so\'m';
+
+function go(k){
+ document.querySelectorAll('.sec').forEach(s=>s.classList.add('hidden'));
+ $('s-'+k).classList.remove('hidden');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.n===k));
+ if(k==='about')stats();
+ scrollTo({top:0,behavior:'smooth'});
+}
+function openAbout(){$('aboutModal').classList.remove('hidden');$('aboutModal').classList.add('flex')}
+function closeAbout(){$('aboutModal').classList.add('hidden');$('aboutModal').classList.remove('flex')}
+function notice(t){const n=$('notice');n.textContent=t;n.classList.remove('hidden');setTimeout(()=>n.classList.add('hidden'),2400)}
+function copyVal(v,t){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const i=document.createElement('input');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()}).finally(()=>notice(t))}
+function stats(){document.querySelectorAll('#stats > div').forEach(c=>{const b=c.querySelector('.bar'),n=c.querySelector('b'),to=+b.dataset.w;let v=0;b.style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=to+'%'));const t=setInterval(()=>{v=Math.min(to,v+5);n.textContent=v+'%';if(v>=to)clearInterval(t)},30)})}
+function mn(){$('mnav').classList.add('hidden')}
+function mode(m){
+ const c=modes[m];$('pSuc').textContent=c[0];$('pNoi').textContent=c[1];$('pTim').textContent=c[2];$('pDesc').textContent=c[3];
+ document.querySelectorAll('#modes button').forEach(b=>b.className='px-3.5 py-2 rounded-xl text-xs font-bold '+(b.dataset.m===m?'cta':'bg-slate-100 border border-slate-200'));
+}
+function renderCats(){
+ $('cats').innerHTML=['Barchasi','Premium','Aqlli','Kompak'].map(c=>`<button onclick="cat='${c}';renderCats();renderCatalog()" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${c===cat?'bg-cyan-50 border-cyan-400 text-cyan-800':'bg-white border-slate-200'}">${c}</button>`).join('');
+}
+function renderCatalog(){
+ let l=cat==='Barchasi'?[...items]:items.filter(p=>p.cat===cat);
+ const s=$('sort').value;
+ if(s==='a')l.sort((a,b)=>a.price-b.price);
+ if(s==='z')l.sort((a,b)=>b.price-a.price);
+ $('grid').innerHTML=l.map(p=>`
+ <div class="card rounded-2xl p-4 flex flex-col gap-3">
+  <div class="rounded-xl bg-slate-50 border border-slate-200 h-44 flex items-center justify-center overflow-hidden">
+   <img src="${p.img}" alt="${p.name}" class="max-h-40 w-auto object-contain p-2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+   <code style="display:none" class="text-[11px] text-slate-500 px-2 text-center">Rasm yo'q: ${p.img}</code>
+  </div>
+  <div class="flex justify-between gap-2"><h3 class="font-black">${p.name}</h3><span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold">Faqat naqd</span></div>
+  <p class="text-xs text-slate-600">${p.d}</p>
+  <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
+   <b>${money(p.price)}</b>
+   <button onclick="openModal(${p.id})" class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-cyan-800">Ko'rish</button>
+  </div>
+ </div>`).join('');
+}
+function openModal(id){
+ const p=items.find(x=>x.id===id);
+ $('mImg').src=p.img;$('mTitle').textContent=p.name;$('mDesc').textContent=p.d;
+ $('mBat').textContent=p.bat;$('mNav').textContent=p.nav;$('mPrice').textContent=money(p.price);
+ $('modal').classList.remove('hidden');$('modal').classList.add('flex');
+}
+function closeModal(){$('modal').classList.add('hidden');$('modal').classList.remove('flex')}
+function renderPlans(){
+ const price=+$('planModel').value;
+ $('plans').innerHTML=plansDef.map(([m,k])=>`
+ <div onclick="months=${m};renderPlans()" class="card rounded-2xl p-5 cursor-pointer ${m===months?'border-cyan-500 ring-2 ring-cyan-500/20':''}">
+  <div class="flex justify-between"><b class="text-lg">${m} oy</b><span class="text-[10px] font-bold text-indigo-700">${k?'+'+Math.round(k*100)+'%':'0% ustama'}</span></div>
+  <div class="text-[10px] text-slate-500 mt-3">Oylik</div><div class="font-black text-cyan-800">${money(price*(1+k)/m)}</div>
+ </div>`).join('');
+ const k=plansDef.find(x=>x[0]===months)[1],t=price*(1+k);
+ $('sTitle').textContent=months+' oy rejasi';$('sTotal').textContent=money(t);$('sMonthly').textContent=money(t/months);
+}
+function send(e){
+ e.preventDefault();
+ const t=['📩 ROBOCLIN SAYTIDAN YANGI XABAR','👤 Ism: '+$('cName').value.trim(),'📞 Telefon: '+$('cPhone').value.trim(),'💬 Xabar: '+$('cMsg').value.trim()].join('\n');
+ const url='https://t.me/Bekw_72?text='+encodeURIComponent(t);
+ if(!window.open(url,'_blank','noopener'))location.href=url;
+ e.target.reset();
+}
+addEventListener('click',e=>{if(e.target.id==='modal')closeModal();if(e.target.id==='aboutModal')closeAbout()});
+$('planModel').innerHTML=items.map(p=>`<option value="${p.price}">${p.name} — ${money(p.price)}</option>`).join('');
+renderCats();renderCatalog();renderPlans();mode('auto');
+</script>
+</body>
+</html>
