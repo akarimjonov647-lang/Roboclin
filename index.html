@@ -2,7 +2,10 @@
 <html lang="uz" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>ROBOCLIN | Aqlli Robot Changyutgichlar</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -684,6 +687,117 @@
         color: #efb5a9 !important;
       }
 
+      /* Telefon va planshet uchun moslashuvchan joylashuv */
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+      }
+      img,
+      svg,
+      video,
+      canvas {
+        max-width: 100%;
+      }
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        touch-action: manipulation;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (max-width: 1023px) {
+        header .max-w-7xl {
+          min-height: 68px;
+          height: auto;
+          padding-top: 9px;
+          padding-bottom: 9px;
+        }
+        #mnav {
+          max-height: calc(100dvh - 76px);
+          overflow-y: auto;
+          padding-bottom: max(14px, env(safe-area-inset-bottom));
+        }
+        main {
+          padding-top: 18px !important;
+        }
+      }
+      @media (max-width: 640px) {
+        header .max-w-7xl {
+          gap: 8px;
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        header .max-w-7xl > button:first-child {
+          min-width: 0;
+          gap: 8px;
+        }
+        header .max-w-7xl > button:first-child svg {
+          width: 38px;
+          height: 38px;
+        }
+        header .max-w-7xl > button:first-child .text-2xl {
+          font-size: 19px;
+        }
+        header .max-w-7xl > button:first-child .tracking-\[0\.22em\] {
+          font-size: 8px;
+          letter-spacing: 0.14em;
+        }
+        #themeToggleMobile {
+          width: 40px;
+          min-width: 40px;
+          height: 40px;
+          font-size: 18px;
+        }
+        main {
+          padding-left: 12px !important;
+          padding-right: 12px !important;
+          padding-bottom: 24px !important;
+        }
+        .sec {
+          min-width: 0;
+        }
+        .card {
+          border-radius: 19px;
+        }
+        input,
+        select,
+        textarea {
+          max-width: 100%;
+          min-width: 0;
+          font-size: 16px !important;
+        }
+        button {
+          min-height: 40px;
+        }
+        .grid.grid-cols-3 {
+          gap: 8px;
+        }
+        .grid.grid-cols-3 > * {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+        #backTop {
+          right: 14px !important;
+          bottom: 14px !important;
+        }
+      }
+      @media (min-width: 641px) and (max-width: 1023px) {
+        main {
+          padding-left: 20px !important;
+          padding-right: 20px !important;
+        }
+        #themeToggleMobile {
+          min-width: 104px;
+          padding-left: 11px;
+          padding-right: 11px;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         *,
         *:before,
@@ -871,7 +985,7 @@
           </button>
         </nav>
 
-        <div class="hidden sm:flex items-center gap-2">
+        <div class="hidden lg:flex items-center gap-2">
           <button
             id="themeToggle"
             onclick="toggleTheme()"
@@ -894,13 +1008,26 @@
           </button>
         </div>
 
-        <button
-          onclick="document.getElementById('mnav').classList.toggle('hidden')"
-          class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white"
-          aria-label="Menyu"
-        >
-          ☰
-        </button>
+        <div class="lg:hidden flex items-center gap-2 shrink-0">
+          <button
+            id="themeToggleMobile"
+            onclick="toggleTheme()"
+            class="theme-btn min-w-10 h-10 px-2 rounded-xl text-sm font-extrabold transition inline-flex items-center justify-center"
+            aria-label="Kunduzgi rejim"
+            title="Rang rejimini almashtirish"
+            type="button"
+          >
+            ☀️
+          </button>
+          <button
+            onclick="document.getElementById('mnav').classList.toggle('hidden')"
+            class="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white"
+            aria-label="Menyu"
+            type="button"
+          >
+            ☰
+          </button>
+        </div>
       </div>
 
       <div
@@ -2618,10 +2745,32 @@
         setTimeout(() => addAIMsg("ai", replyAI(text)), 260);
       }
 
-      // Rang rejimi: kunduzgi / tungi
+      // Rang rejimi: kunduzgi / tungi (telefon, planshet va kompyuter)
+      function syncThemeButtons(dark) {
+        const desktopBtn = $("themeToggle");
+        const mobileBtn = $("themeToggleMobile");
+        if (desktopBtn) {
+          desktopBtn.textContent = dark ? "🌙 Tungi" : "☀️ Kunduzgi";
+          desktopBtn.setAttribute(
+            "aria-label",
+            dark ? "Tungi rejim yoqilgan" : "Kunduzgi rejim yoqilgan",
+          );
+        }
+        if (mobileBtn) {
+          mobileBtn.textContent = dark ? "🌙" : "☀️";
+          mobileBtn.setAttribute(
+            "aria-label",
+            dark ? "Tungi rejimga o'tish" : "Kunduzgi rejimga o'tish",
+          );
+          mobileBtn.setAttribute(
+            "title",
+            dark ? "Tungi rejim" : "Kunduzgi rejim",
+          );
+        }
+      }
       function toggleTheme() {
         const dark = document.body.classList.toggle("dark-mode");
-        $("themeToggle").textContent = dark ? "🌙 Tungi" : "☀️ Kunduzgi";
+        syncThemeButtons(dark);
         try {
           localStorage.setItem("roboclin_theme", dark ? "dark" : "light");
         } catch (e) {}
@@ -2632,9 +2781,7 @@
           saved = localStorage.getItem("roboclin_theme") || "light";
         } catch (e) {}
         if (saved === "dark") document.body.classList.add("dark-mode");
-        const btn = $("themeToggle");
-        if (btn)
-          btn.textContent = saved === "dark" ? "🌙 Tungi" : "☀️ Kunduzgi";
+        syncThemeButtons(saved === "dark");
         const revealTargets = document.querySelectorAll(
           ".card, #s-faq details",
         );
