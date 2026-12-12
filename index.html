@@ -140,6 +140,559 @@
         background: rgba(45, 212, 191, 0.3);
         border-radius: 999px;
       }
+
+      /* ROBOCLIN redesign: softer palette, richer motion and cleaner surfaces */
+      :root {
+        --bg: #f3f7fb;
+        --card: #ffffff;
+        --ink: #172033;
+        --p1: #2563eb;
+        --p2: #7c3aed;
+      }
+      body {
+        background:
+          radial-gradient(
+            circle at 8% 5%,
+            rgba(59, 130, 246, 0.12),
+            transparent 32%
+          ),
+          radial-gradient(
+            circle at 92% 10%,
+            rgba(139, 92, 246, 0.1),
+            transparent 34%
+          ),
+          #f3f7fb;
+        color: #172033;
+      }
+      body:not(.dark-mode) .glass {
+        background: rgba(255, 255, 255, 0.88);
+        border-color: rgba(15, 23, 42, 0.08);
+      }
+      body:not(.dark-mode) .card {
+        background: #fff;
+        border-color: rgba(15, 23, 42, 0.08);
+        box-shadow: 0 16px 45px -28px rgba(31, 41, 55, 0.25);
+      }
+      body:not(.dark-mode) .grid-bg {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(37, 99, 235, 0.035) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(124, 58, 237, 0.035) 1px,
+            transparent 1px
+          );
+      }
+      body:not(.dark-mode) .text-white {
+        color: #172033 !important;
+      }
+      body:not(.dark-mode) .text-slate-300 {
+        color: #475569 !important;
+      }
+      body:not(.dark-mode) .text-slate-400 {
+        color: #64748b !important;
+      }
+      body:not(.dark-mode) .bg-slate-950,
+      body:not(.dark-mode) .bg-slate-950\/80,
+      body:not(.dark-mode) .bg-slate-950\/70 {
+        background: #f1f5f9 !important;
+      }
+      body:not(.dark-mode) .bg-slate-900,
+      body:not(.dark-mode) .bg-slate-900\/90 {
+        background: #eaf0f8 !important;
+      }
+      body:not(.dark-mode) .bg-slate-800 {
+        background: #e2e8f0 !important;
+      }
+      body:not(.dark-mode) .border-white\/10 {
+        border-color: rgba(15, 23, 42, 0.1) !important;
+      }
+      body:not(.dark-mode) #preloader {
+        background: linear-gradient(
+          135deg,
+          #eff6ff,
+          #f5f3ff,
+          #ecfeff
+        ) !important;
+      }
+      body:not(.dark-mode) #preloader .text-white {
+        color: #172033 !important;
+      }
+      body:not(.dark-mode) #preloader .bg-slate-900\/90 {
+        background: #fff !important;
+      }
+      body.dark-mode {
+        background:
+          radial-gradient(
+            circle at 12% 8%,
+            rgba(37, 99, 235, 0.2),
+            transparent 38%
+          ),
+          radial-gradient(
+            circle at 88% 12%,
+            rgba(124, 58, 237, 0.18),
+            transparent 40%
+          ),
+          #0b1120;
+        color: #f1f5f9;
+      }
+      body.dark-mode .card {
+        background: #111827;
+        border-color: rgba(255, 255, 255, 0.09);
+      }
+      .glass {
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      header.glass {
+        box-shadow: 0 10px 35px -24px rgba(15, 23, 42, 0.35);
+      }
+      .nav.active {
+        border-radius: 13px;
+      }
+      .cta {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        box-shadow: 0 12px 26px -10px rgba(79, 70, 229, 0.45);
+      }
+      .grad {
+        background: linear-gradient(
+          95deg,
+          #2563eb 0%,
+          #7c3aed 52%,
+          #0891b2 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .card {
+        border-radius: 24px;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(99, 102, 241, 0.35);
+        box-shadow: 0 24px 50px -25px rgba(79, 70, 229, 0.25);
+      }
+      .hero-orb {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(2px);
+        pointer-events: none;
+        animation: orbFloat 7s ease-in-out infinite;
+      }
+      @keyframes orbFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-16px);
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .shine:after {
+        content: "";
+        position: absolute;
+        inset: -120% auto -120% -35%;
+        width: 25%;
+        transform: rotate(22deg);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.7s;
+      }
+      .shine:hover:after {
+        left: 130%;
+      }
+      .feature-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #dbeafe, #ede9fe);
+        color: #4f46e5;
+        font-size: 22px;
+      }
+      .soft-panel {
+        background: linear-gradient(
+          135deg,
+          rgba(219, 234, 254, 0.75),
+          rgba(237, 233, 254, 0.7)
+        );
+        border: 1px solid rgba(99, 102, 241, 0.12);
+      }
+      body.dark-mode .soft-panel {
+        background: linear-gradient(
+          135deg,
+          rgba(30, 58, 138, 0.24),
+          rgba(91, 33, 182, 0.18)
+        );
+        border-color: rgba(129, 140, 248, 0.2);
+      }
+      #backTop {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: 0.25s;
+      }
+      #backTop.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .theme-btn {
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        background: rgba(99, 102, 241, 0.08);
+        color: #4f46e5;
+      }
+      body.dark-mode .theme-btn {
+        color: #c4b5fd;
+        background: rgba(124, 58, 237, 0.15);
+        border-color: rgba(167, 139, 250, 0.25);
+      }
+      /* MILKY / WARM CREAM COLOR THEME */
+      :root {
+        --bg: #f6f0e5;
+        --card: #fffdf8;
+        --ink: #40372f;
+        --p1: #9a7453;
+        --p2: #bd9874;
+      }
+      body:not(.dark-mode) {
+        background:
+          radial-gradient(
+            circle at 8% 5%,
+            rgba(218, 190, 155, 0.22),
+            transparent 34%
+          ),
+          radial-gradient(
+            circle at 92% 10%,
+            rgba(239, 220, 192, 0.48),
+            transparent 36%
+          ),
+          #f6f0e5 !important;
+        color: #40372f !important;
+      }
+      body:not(.dark-mode) .glass {
+        background: rgba(255, 252, 245, 0.91) !important;
+        border-color: rgba(125, 96, 68, 0.15) !important;
+      }
+      body:not(.dark-mode) .card {
+        background: #fffdf8 !important;
+        color: #40372f !important;
+        border-color: #e9ddcc !important;
+        box-shadow: 0 16px 42px -27px rgba(91, 68, 45, 0.28) !important;
+      }
+      body:not(.dark-mode) .text-white {
+        color: #40372f !important;
+      }
+      body:not(.dark-mode) .text-slate-300 {
+        color: #625548 !important;
+      }
+      body:not(.dark-mode) .text-slate-400 {
+        color: #817363 !important;
+      }
+      body:not(.dark-mode) .text-slate-500 {
+        color: #756657 !important;
+      }
+      body:not(.dark-mode) .text-slate-600 {
+        color: #625548 !important;
+      }
+      body:not(.dark-mode) .text-slate-700,
+      body:not(.dark-mode) .text-slate-800,
+      body:not(.dark-mode) .text-slate-900 {
+        color: #40372f !important;
+      }
+      body:not(.dark-mode) .bg-slate-950,
+      body:not(.dark-mode) .bg-slate-950\/80,
+      body:not(.dark-mode) .bg-slate-950\/70 {
+        background: #f0e7d9 !important;
+      }
+      body:not(.dark-mode) .bg-slate-900,
+      body:not(.dark-mode) .bg-slate-900\/90 {
+        background: #f5eee3 !important;
+      }
+      body:not(.dark-mode) .bg-slate-800 {
+        background: #eee3d3 !important;
+      }
+      body:not(.dark-mode) .border-white\/10 {
+        border-color: rgba(125, 96, 68, 0.17) !important;
+      }
+      body:not(.dark-mode) #preloader {
+        background: linear-gradient(
+          135deg,
+          #f8f2e8,
+          #eee2d1,
+          #fffaf1
+        ) !important;
+        color: #40372f !important;
+      }
+      body:not(.dark-mode) #preloader .text-white {
+        color: #40372f !important;
+      }
+      body:not(.dark-mode) #preloader .bg-slate-900\/90 {
+        background: #fffdf8 !important;
+      }
+      body:not(.dark-mode) .cta {
+        background: linear-gradient(135deg, #9b7655, #c19a72) !important;
+        color: #fffdf8 !important;
+        box-shadow: 0 12px 26px -10px rgba(126, 91, 59, 0.38) !important;
+      }
+      body:not(.dark-mode) .grad {
+        background: linear-gradient(
+          95deg,
+          #806044 0%,
+          #b48b65 55%,
+          #d0ad83 100%
+        ) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+      }
+      body:not(.dark-mode) .feature-icon {
+        background: linear-gradient(135deg, #f1e3cf, #e8d7c0) !important;
+        color: #806044 !important;
+      }
+      body:not(.dark-mode) .soft-panel {
+        background: linear-gradient(135deg, #f5ead9, #fffaf1) !important;
+        border-color: #e8d8c3 !important;
+      }
+      body:not(.dark-mode) .theme-btn {
+        color: #806044 !important;
+        background: #f2e7d8 !important;
+        border-color: #e3d2bc !important;
+      }
+      body:not(.dark-mode) input,
+      body:not(.dark-mode) textarea,
+      body:not(.dark-mode) select {
+        color: #40372f !important;
+        background: #fffdf8 !important;
+        border-color: #dfd1bd !important;
+      }
+      body:not(.dark-mode) input::placeholder,
+      body:not(.dark-mode) textarea::placeholder {
+        color: #9a8a78 !important;
+      }
+      body:not(.dark-mode) a:not(.cta) {
+        text-decoration-color: rgba(128, 96, 68, 0.35);
+      }
+
+      /* KUNDUZGI: sutli-krem, to'q jigarrang matn */
+      body:not(.dark-mode) .nav {
+        color: #6f5c49 !important;
+      }
+      body:not(.dark-mode) .nav.active,
+      body:not(.dark-mode) .nav:hover {
+        background: #eee2d1 !important;
+        color: #765337 !important;
+      }
+      body:not(.dark-mode) .border-slate-700,
+      body:not(.dark-mode) .border-slate-600 {
+        border-color: #e4d7c5 !important;
+      }
+      body:not(.dark-mode) .bg-white\/5,
+      body:not(.dark-mode) .bg-white\/10 {
+        background: rgba(255, 253, 248, 0.78) !important;
+      }
+      body:not(.dark-mode) .text-teal-300,
+      body:not(.dark-mode) .text-teal-400 {
+        color: #8b6a48 !important;
+      }
+      body:not(.dark-mode) .text-indigo-300,
+      body:not(.dark-mode) .text-indigo-400,
+      body:not(.dark-mode) .text-violet-300,
+      body:not(.dark-mode) .text-violet-400 {
+        color: #96704f !important;
+      }
+      body:not(.dark-mode) .text-emerald-300,
+      body:not(.dark-mode) .text-emerald-400 {
+        color: #547b58 !important;
+      }
+      body:not(.dark-mode) .text-rose-300,
+      body:not(.dark-mode) .text-rose-400 {
+        color: #ad665b !important;
+      }
+
+      /* TUNGI: chuqur kakao-grafit fon, och krem matn */
+      body.dark-mode {
+        background:
+          radial-gradient(
+            circle at 8% 4%,
+            rgba(139, 105, 72, 0.2),
+            transparent 34%
+          ),
+          radial-gradient(
+            circle at 92% 8%,
+            rgba(91, 75, 62, 0.22),
+            transparent 38%
+          ),
+          #171512 !important;
+        color: #f4ecdf !important;
+        color-scheme: dark;
+      }
+      body.dark-mode header.glass,
+      body.dark-mode .glass {
+        background: rgba(37, 32, 27, 0.92) !important;
+        border-color: rgba(230, 211, 184, 0.13) !important;
+      }
+      body.dark-mode .card {
+        background: #28221c !important;
+        color: #f4ecdf !important;
+        border-color: #493c30 !important;
+        box-shadow: 0 18px 42px -26px rgba(0, 0, 0, 0.65) !important;
+      }
+      body.dark-mode .text-white,
+      body.dark-mode .text-slate-100,
+      body.dark-mode .text-slate-200,
+      body.dark-mode .text-slate-300 {
+        color: #f4ecdf !important;
+      }
+      body.dark-mode .text-slate-400,
+      body.dark-mode .text-slate-500 {
+        color: #c1b19d !important;
+      }
+      body.dark-mode .text-slate-600,
+      body.dark-mode .text-slate-700,
+      body.dark-mode .text-slate-800,
+      body.dark-mode .text-slate-900 {
+        color: #e1d3c1 !important;
+      }
+      body.dark-mode .bg-slate-950,
+      body.dark-mode .bg-slate-950\/80,
+      body.dark-mode .bg-slate-950\/70 {
+        background: #171512 !important;
+      }
+      body.dark-mode .bg-slate-900,
+      body.dark-mode .bg-slate-900\/90 {
+        background: #211c17 !important;
+      }
+      body.dark-mode .bg-slate-800 {
+        background: #302820 !important;
+      }
+      body.dark-mode .bg-white\/5 {
+        background: rgba(255, 245, 230, 0.055) !important;
+      }
+      body.dark-mode .bg-white\/10 {
+        background: rgba(255, 245, 230, 0.09) !important;
+      }
+      body.dark-mode .border-white\/10,
+      body.dark-mode .border-slate-700,
+      body.dark-mode .border-slate-600 {
+        border-color: rgba(230, 211, 184, 0.16) !important;
+      }
+      body.dark-mode .nav {
+        color: #d7c8b5 !important;
+      }
+      body.dark-mode .nav.active,
+      body.dark-mode .nav:hover {
+        background: #403326 !important;
+        color: #fff2df !important;
+      }
+      body.dark-mode .cta {
+        background: linear-gradient(135deg, #9a704b, #bd9871) !important;
+        color: #fffaf2 !important;
+        box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65) !important;
+      }
+      body.dark-mode .grad {
+        background: linear-gradient(
+          95deg,
+          #e5c59d 0%,
+          #c49a70 55%,
+          #f0ddc3 100%
+        ) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+      }
+      body.dark-mode .feature-icon {
+        background: linear-gradient(135deg, #493929, #352b22) !important;
+        color: #e5c59d !important;
+      }
+      body.dark-mode .soft-panel {
+        background: linear-gradient(
+          135deg,
+          rgba(115, 82, 52, 0.25),
+          rgba(67, 52, 39, 0.34)
+        ) !important;
+        border-color: rgba(220, 190, 154, 0.18) !important;
+      }
+      body.dark-mode .theme-btn {
+        color: #f0d7b6 !important;
+        background: #403326 !important;
+        border-color: #66513c !important;
+      }
+      body.dark-mode input,
+      body.dark-mode textarea,
+      body.dark-mode select {
+        color: #f4ecdf !important;
+        background: #211c17 !important;
+        border-color: #5a4938 !important;
+      }
+      body.dark-mode input::placeholder,
+      body.dark-mode textarea::placeholder {
+        color: #a99985 !important;
+      }
+      body.dark-mode #preloader {
+        background: linear-gradient(
+          135deg,
+          #171512,
+          #292119,
+          #211c17
+        ) !important;
+        color: #f4ecdf !important;
+      }
+      body.dark-mode #preloader .text-white {
+        color: #f4ecdf !important;
+      }
+      body.dark-mode #preloader .bg-slate-900\/90 {
+        background: #302820 !important;
+      }
+      body.dark-mode .text-teal-300,
+      body.dark-mode .text-teal-400 {
+        color: #b9d5c1 !important;
+      }
+      body.dark-mode .text-indigo-300,
+      body.dark-mode .text-indigo-400,
+      body.dark-mode .text-violet-300,
+      body.dark-mode .text-violet-400 {
+        color: #d4b8e8 !important;
+      }
+      body.dark-mode .text-emerald-300,
+      body.dark-mode .text-emerald-400 {
+        color: #b7d8b4 !important;
+      }
+      body.dark-mode .text-rose-300,
+      body.dark-mode .text-rose-400 {
+        color: #efb5a9 !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
     </style>
   </head>
   <body class="grid-bg min-h-screen flex flex-col">
@@ -309,9 +862,24 @@
           >
             Aloqaga chiqish
           </button>
+          <button
+            data-n="faq"
+            onclick="go('faq')"
+            class="nav px-3.5 py-2 rounded-xl text-sm font-bold border border-transparent text-slate-300 hover:text-white transition"
+          >
+            FAQ
+          </button>
         </nav>
 
         <div class="hidden sm:flex items-center gap-2">
+          <button
+            id="themeToggle"
+            onclick="toggleTheme()"
+            class="theme-btn px-3 py-2.5 rounded-xl text-xs font-extrabold transition"
+            aria-label="Rang rejimini almashtirish"
+          >
+            ☀️ Kunduzgi
+          </button>
           <button
             onclick="openAbout()"
             class="px-3.5 py-2.5 rounded-xl bg-teal-950/80 hover:bg-teal-900/80 border border-teal-500/30 text-teal-300 text-xs font-extrabold transition"
@@ -384,6 +952,15 @@
         >
           Aloqaga chiqish
         </button>
+        <button
+          onclick="
+            go('faq');
+            mn();
+          "
+          class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-teal-950/70"
+        >
+          FAQ / Savol-javob
+        </button>
       </div>
     </header>
 
@@ -436,7 +1013,7 @@
               class="rounded-2xl bg-slate-950 border border-white/10 min-h-[260px] relative overflow-hidden group"
             >
               <img
-                src="https://site-static.ecovacs.com/upload/au/image/singlePage/2023/04/04/020428_9466-Aroboticvacuumcleanercancomebacktostationautomatically.jpg"
+                src="./image copy 2.png"
                 alt="ROBOCLIN robot changyutgich"
                 class="w-full h-72 object-cover group-hover:scale-105 transition duration-500"
               />
@@ -613,7 +1190,6 @@
         </div>
       </section>
 
-      <!-- BIZ HAQIMIZDA -->
       <section id="s-about" class="sec hidden space-y-6">
         <div
           class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/10 pb-4"
@@ -1198,8 +1774,144 @@
           </button>
         </form>
       </section>
+
+      <!-- QO'SHIMCHA: AFZALLIKLAR, MIJOZLAR FIKRI VA FAQ -->
+      <section id="s-faq" class="sec hidden space-y-7">
+        <div class="text-center space-y-2 py-5">
+          <span
+            class="inline-flex px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black tracking-wider"
+            >ROBOCLIN CLUB</span
+          >
+          <h2 class="text-3xl sm:text-4xl font-black grad">
+            Sizga kerakli barcha javoblar
+          </h2>
+          <p class="text-sm text-slate-500 max-w-2xl mx-auto">
+            Tanlash, ishlatish va xariddan keyingi xizmat bo'yicha foydali
+            ma'lumotlar.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="card p-5 space-y-3">
+            <div class="feature-icon">🛡️</div>
+            <h3 class="font-black text-lg">Ishonchli kafolat</h3>
+            <p class="text-sm text-slate-500">
+              Saytda ko'rsatilgan ma'lumotga ko'ra, qurilmalarga 2 yillik rasmiy
+              kafolat taqdim etiladi.
+            </p>
+          </div>
+          <div class="card p-5 space-y-3">
+            <div class="feature-icon">🧭</div>
+            <h3 class="font-black text-lg">Aqlli navigatsiya</h3>
+            <p class="text-sm text-slate-500">
+              Modelga qarab LiDAR yoki sensorlar yordamida xonalar bo'ylab
+              yo'nalish tanlaydi.
+            </p>
+          </div>
+          <div class="card p-5 space-y-3">
+            <div class="feature-icon">🧰</div>
+            <h3 class="font-black text-lg">Servis va ehtiyot qismlar</h3>
+            <p class="text-sm text-slate-500">
+              Filtr, cho'tka va salfetkalar bo'yicha maslahat olish uchun biz
+              bilan bog'laning.
+            </p>
+          </div>
+        </div>
+        <div class="card p-6 sm:p-8 space-y-5">
+          <div>
+            <h3 class="text-2xl font-black">Ko'p beriladigan savollar</h3>
+            <p class="text-sm text-slate-500 mt-1">
+              Savol ustiga bosing — javob ochiladi.
+            </p>
+          </div>
+          <div class="space-y-3" id="faqList">
+            <details class="rounded-2xl border border-slate-200 p-4" open>
+              <summary class="font-extrabold cursor-pointer">
+                roboclean changyutgich xaritani qanday tuzadi?
+              </summary>
+              <p class="text-sm text-slate-500 mt-3">
+                LiDAR yoki modeldagi navigatsiya sensorlari xona chegaralarini
+                aniqlashga va tozalash yo'nalishini rejalashga yordam beradi.
+              </p>
+            </details>
+            <details class="rounded-2xl border border-slate-200 p-4">
+              <summary class="font-extrabold cursor-pointer">
+                Bo'lib to'lash imkoniyati bormi?
+              </summary>
+              <p class="text-sm text-slate-500 mt-3">
+                Ha. Saytdagi kalkulyatorda 3, 6, 12 va 24 oylik variantlar
+                ko'rsatilgan. Yakuniy shartlarni buyurtmadan oldin
+                aniqlashtiring.
+              </p>
+            </details>
+            <details class="rounded-2xl border border-slate-200 p-4">
+              <summary class="font-extrabold cursor-pointer">
+                Qaysi modelni tanlaganim ma'qul?
+              </summary>
+              <p class="text-sm text-slate-500 mt-3">
+                Uy maydoni, gilamlar, uy hayvonlari va nam artish ehtiyojiga
+                qarab tanlang. AI yordamchi yoki telefon orqali maslahat oling.
+              </p>
+            </details>
+            <details class="rounded-2xl border border-slate-200 p-4">
+              <summary class="font-extrabold cursor-pointer">
+                Buyurtma qanday beriladi?
+              </summary>
+              <p class="text-sm text-slate-500 mt-3">
+                Mahsulotni tanlang, so'ng aloqa bo'limidagi shaklni to'ldiring.
+                Xabar Telegram orqali yuborishga tayyorlanadi.
+              </p>
+            </details>
+            <details class="rounded-2xl border border-slate-200 p-4">
+              <summary class="font-extrabold cursor-pointer">
+                Robot quvvat tugaganda nima qiladi?
+              </summary>
+              <p class="text-sm text-slate-500 mt-3">
+                Mos modellarda qurilma quvvatlash bazasiga qaytadi. Aniq
+                imkoniyat tanlangan model xususiyatlariga bog'liq.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div
+          class="soft-panel rounded-3xl p-6 sm:p-8 grid md:grid-cols-2 gap-5 items-center"
+        >
+          <div class="space-y-2">
+            <div class="text-xs font-black tracking-widest text-indigo-600">
+              SAVOLINGIZ BORMI?
+            </div>
+            <h3 class="text-2xl font-black">
+              Sizga mos robotni birga tanlaymiz.
+            </h3>
+            <p class="text-sm text-slate-600">
+              Mutaxassis bilan bog'laning yoki ROBOCLIN AI yordamchisiga savol
+              bering.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 md:justify-end">
+            <button
+              onclick="go('contact')"
+              class="cta rounded-xl px-5 py-3 text-sm font-extrabold"
+            >
+              Maslahat olish</button
+            ><button
+              onclick="toggleAI(true)"
+              class="rounded-xl px-5 py-3 text-sm font-extrabold border border-indigo-300 text-indigo-700 bg-white/70"
+            >
+              AI yordamchi ✨
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
 
+    <button
+      id="backTop"
+      onclick="scrollTo({ top: 0, behavior: 'smooth' })"
+      class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-2xl cta text-white text-xl shadow-xl"
+      aria-label="Yuqoriga"
+    >
+      ↑
+    </button>
     <footer class="glass mt-10">
       <div
         class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-400"
@@ -1486,7 +2198,7 @@
           bat: "180 daq",
           nav: "360° LiDAR",
           price: 5400000,
-          img: "https://site-static.ecovacs.com/upload/au/image/singlePage/2023/04/04/020428_9466-Aroboticvacuumcleanercancomebacktostationautomatically.jpg",
+          img: "image copy 2.png",
         },
         {
           id: 2,
@@ -1516,7 +2228,7 @@
           bat: "120 daq",
           nav: "Aqlli yo'nalish",
           price: 3650000,
-          img: "https://static.tp-link.com/upload/image-header/Tapo_RV50_Pro_Omni_Product_Image_normal_20260826062415h.png",
+          img: "image copy 3.png",
         },
         {
           id: 5,
@@ -1583,6 +2295,11 @@
           .querySelectorAll("#nav button")
           .forEach((b) => b.classList.toggle("active", b.dataset.n === k));
         if (k === "about") stats();
+        if (k === "faq") {
+          document
+            .querySelectorAll("#s-faq .reveal")
+            .forEach((el) => el.classList.add("visible"));
+        }
         scrollTo({ top: 0, behavior: "smooth" });
       }
       function openAbout() {
@@ -1900,6 +2617,49 @@
         inp.value = "";
         setTimeout(() => addAIMsg("ai", replyAI(text)), 260);
       }
+
+      // Rang rejimi: kunduzgi / tungi
+      function toggleTheme() {
+        const dark = document.body.classList.toggle("dark-mode");
+        $("themeToggle").textContent = dark ? "🌙 Tungi" : "☀️ Kunduzgi";
+        try {
+          localStorage.setItem("roboclin_theme", dark ? "dark" : "light");
+        } catch (e) {}
+      }
+      (function initThemeAndMotion() {
+        let saved = "light";
+        try {
+          saved = localStorage.getItem("roboclin_theme") || "light";
+        } catch (e) {}
+        if (saved === "dark") document.body.classList.add("dark-mode");
+        const btn = $("themeToggle");
+        if (btn)
+          btn.textContent = saved === "dark" ? "🌙 Tungi" : "☀️ Kunduzgi";
+        const revealTargets = document.querySelectorAll(
+          ".card, #s-faq details",
+        );
+        revealTargets.forEach((el) => el.classList.add("reveal"));
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08 },
+          );
+          revealTargets.forEach((el) => observer.observe(el));
+        } else revealTargets.forEach((el) => el.classList.add("visible"));
+        const topBtn = $("backTop");
+        addEventListener(
+          "scroll",
+          () => topBtn.classList.toggle("show", scrollY > 450),
+          { passive: true },
+        );
+      })();
 
       addEventListener("click", (e) => {
         if (e.target.id === "modal") closeModal();
