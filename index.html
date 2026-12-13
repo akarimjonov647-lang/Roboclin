@@ -278,10 +278,12 @@
         position: sticky;
         top: 0;
         z-index: 40;
+        width: 100%;
         background: var(--header-bg);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border-bottom: 1px solid var(--border);
+        box-shadow: 0 4px 20px -16px rgba(15, 23, 42, 0.25);
       }
 
       .header-inner {
@@ -289,19 +291,26 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
+        gap: 10px;
+        min-width: 0;
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         font-family: var(--font-display);
         font-weight: 800;
-        font-size: 19px;
+        font-size: 18px;
         color: var(--ink);
         text-decoration: none;
         white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand svg {
+        width: 28px;
+        height: 28px;
         flex-shrink: 0;
       }
 
@@ -318,36 +327,44 @@
       .main-nav {
         display: flex;
         align-items: center;
-        gap: 3px;
-        padding: 4px;
+        gap: 2px;
+        padding: 3px;
         background: var(--surface-muted);
         border: 1px solid var(--border);
         border-radius: 14px;
+        min-width: 0;
       }
 
       .nav-btn {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 8px 11px;
+        gap: 5px;
+        padding: 7px 10px;
         min-height: 36px;
         border-radius: 10px;
+        border: 1px solid transparent;
         font-size: 13px;
         font-weight: 600;
         color: var(--ink-2);
         white-space: nowrap;
         flex-shrink: 0;
-        transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+        transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       }
 
       .nav-btn:hover {
         color: var(--ink);
+        background: rgba(128, 128, 128, 0.06);
       }
 
       .nav-btn.active {
         background: var(--surface-elevated);
         color: var(--accent-ink);
+        border-color: var(--border-strong);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      html.dark .nav-btn.active {
+        border-color: rgba(56, 189, 248, 0.36);
       }
 
       .header-actions {
@@ -360,9 +377,10 @@
       .theme-toggle {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 6px;
         height: 40px;
-        padding: 0 13px;
+        padding: 0 12px;
         border-radius: var(--radius-ctrl);
         border: 1px solid var(--border-strong);
         background: var(--surface);
@@ -370,6 +388,7 @@
         font-size: 13px;
         font-weight: 600;
         white-space: nowrap;
+        flex-shrink: 0;
         transition: background-color 0.16s ease;
       }
 
@@ -381,8 +400,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 7px;
-        padding: 0 15px;
+        gap: 6px;
+        padding: 0 14px;
         height: 40px;
         border-radius: var(--radius-ctrl);
         background: var(--accent);
@@ -390,6 +409,7 @@
         font-size: 13px;
         font-weight: 700;
         white-space: nowrap;
+        flex-shrink: 0;
         transition: background-color 0.18s ease, transform 0.15s ease;
       }
 
@@ -403,22 +423,32 @@
 
       .mobile-menu-btn {
         display: none;
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         align-items: center;
         justify-content: center;
         border-radius: var(--radius-ctrl);
-        border: 1px solid var(--border);
+        border: 1px solid var(--border-strong);
         background: var(--surface);
         color: var(--ink);
         flex-shrink: 0;
+        transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      }
+
+      .mobile-menu-btn[aria-expanded="true"] {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent-ink);
       }
 
       .mobile-drawer {
         display: none;
         border-top: 1px solid var(--border);
         background: var(--surface);
-        padding: 12px 20px 18px;
+        padding: 12px max(16px, calc((100% - 1200px) / 2 + 24px)) 16px;
+        max-height: calc(100dvh - 68px);
+        overflow-y: auto;
+        box-shadow: var(--shadow-lg);
       }
 
       .mobile-drawer.open {
@@ -433,6 +463,7 @@
         width: 100%;
         padding: 11px 14px;
         border-radius: 12px;
+        border: 1px solid transparent;
         font-size: 15px;
         font-weight: 600;
         color: var(--ink-2);
@@ -441,6 +472,7 @@
 
       .mobile-nav-btn.active {
         background: var(--accent-soft);
+        border-color: var(--border);
         color: var(--accent-ink);
       }
 
@@ -1239,13 +1271,33 @@
         padding-block: 22px;
       }
 
+      @media (min-width: 1121px) {
+        .mobile-drawer {
+          display: none !important;
+        }
+      }
+
+      @media (max-width: 1240px) {
+        .nav-btn {
+          padding: 7px 9px;
+          font-size: 12.5px;
+          gap: 5px;
+        }
+        .nav-btn .icon-sm {
+          width: 14px;
+          height: 14px;
+        }
+        .theme-toggle {
+          padding: 0 10px;
+          font-size: 12.5px;
+        }
+        .header-cta {
+          padding: 0 12px;
+          font-size: 12.5px;
+        }
+      }
+
       @media (max-width: 1160px) {
-        .main-nav {
-          display: none;
-        }
-        .mobile-menu-btn {
-          display: inline-flex;
-        }
         .hero-grid,
         .home-bottom-grid,
         .about-grid,
@@ -1262,19 +1314,58 @@
         }
       }
 
+      @media (max-width: 1120px) {
+        .main-nav {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+      }
+
       @media (max-width: 640px) {
         .container {
-          padding-inline: 16px;
+          padding-inline: 14px;
         }
         .header-inner {
-          height: 62px;
-          gap: 10px;
+          height: 60px;
+          gap: 8px;
+        }
+        .brand {
+          font-size: 16.5px;
+          gap: 7px;
+        }
+        .brand svg {
+          width: 24px;
+          height: 24px;
+        }
+        .brand-pro {
+          font-size: 10px;
+          padding: 2px 6px;
+        }
+        .header-actions {
+          gap: 6px;
         }
         .theme-label {
           display: none;
         }
         .theme-toggle {
+          width: 38px;
+          height: 38px;
+          padding: 0;
+        }
+        .header-cta {
+          height: 38px;
           padding: 0 11px;
+          gap: 5px;
+          font-size: 12.5px;
+        }
+        .mobile-menu-btn {
+          width: 38px;
+          height: 38px;
+        }
+        .mobile-drawer {
+          max-height: calc(100dvh - 60px);
         }
         .hero-copy {
           padding: 22px;
@@ -1290,6 +1381,19 @@
         }
         .mode-metrics-grid {
           grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        }
+      }
+
+      @media (max-width: 420px) {
+        .brand {
+          font-size: 15.5px;
+          gap: 6px;
+        }
+        .cart-text {
+          display: none;
+        }
+        .header-cta {
+          padding: 0 10px;
         }
       }
 
@@ -2222,11 +2326,11 @@
 
           <button type="button" id="openCartBtn" class="header-cta" aria-label="Xarid savatini ochish">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span>Savat</span>
+            <span class="cart-text">Savat</span>
             <span id="cartBadge" class="num">(0)</span>
           </button>
 
-          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menyu" aria-expanded="false">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menyu" aria-controls="mobileDrawer" aria-expanded="false">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
         </div>
@@ -3763,9 +3867,27 @@
         });
       })();
 
-      $("mobileMenuBtn").addEventListener("click", () => {
+      function closeMobileDrawer() {
+        $("mobileDrawer").classList.remove("open");
+        $("mobileMenuBtn").setAttribute("aria-expanded", "false");
+      }
+
+      $("mobileMenuBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
         const open = $("mobileDrawer").classList.toggle("open");
         $("mobileMenuBtn").setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("click", (e) => {
+        if ($("mobileDrawer").classList.contains("open") && !e.target.closest(".site-header")) {
+          closeMobileDrawer();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1120 && $("mobileDrawer").classList.contains("open")) {
+          closeMobileDrawer();
+        }
       });
 
       // Hero Studio Gallery Switcher
@@ -4950,6 +5072,7 @@
           closeProductModal();
           toggleCart(false);
           toggleAI(false);
+          closeMobileDrawer();
         }
       });
 
