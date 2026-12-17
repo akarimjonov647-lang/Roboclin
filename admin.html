@@ -1,85 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROBOCLIN | Admin panel</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-<style>
-body{font-family:Inter,sans-serif;background:#f8fafc;color:#0f172a}
-.card{background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 12px 32px -18px rgba(15,23,42,.14)}
-.cta{background:linear-gradient(135deg,#0891b2,#4f46e5);color:#fff}
-.grad{background:linear-gradient(95deg,#0f172a,#0891b2 55%,#4f46e5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-input{border:1px solid #e2e8f0;background:#f8fafc;border-radius:.75rem;padding:.5rem .75rem;font-size:.875rem;width:100%}
-input:focus{outline:none;border-color:#06b6d4}
-</style>
-</head>
-<body>
-<header class="bg-white/90 border-b border-slate-200">
- <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-  <h1 class="text-xl font-black tracking-wider">ROBO<span class="grad">CLIN</span> <span class="text-sm font-semibold text-slate-500">Admin</span></h1>
-  <a href="roboclin_aqlli_tozalash_texnologiyalari.html" class="text-sm font-bold text-cyan-800">Saytga qaytish</a>
- </div>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROBOCLIN | Admin panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: Inter, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.14);
+      }
+      .cta {
+        background: linear-gradient(135deg, #0891b2, #4f46e5);
+        color: #fff;
+      }
+      .grad {
+        background: linear-gradient(95deg, #0f172a, #0891b2 55%, #4f46e5);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      input {
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        border-radius: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        width: 100%;
+      }
+      input:focus {
+        outline: none;
+        border-color: #06b6d4;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bg-white/90 border-b border-slate-200">
+      <div
+        class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between"
+      >
+        <h1 class="text-xl font-black tracking-wider">
+          ROBO<span class="grad">CLIN</span>
+          <span class="text-sm font-semibold text-slate-500">Admin</span>
+        </h1>
+        <a
+          href="roboclin_aqlli_tozalash_texnologiyalari.html"
+          class="text-sm font-bold text-cyan-800"
+          >Saytga qaytish</a
+        >
+      </div>
+    </header>
 
-<main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
- <div class="card rounded-2xl p-5 text-sm text-slate-600">
-  Bu yerda o'zgartirilgan narx va rasm yo'llari shu brauzerda saqlanadi va sayt sahifasida ko'rinadi. Boshqa qurilmada ko'rinishi uchun o'zgarishlarni HTML faylning <code>base</code> ro'yxatiga ham yozing.
- </div>
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+      <div class="card rounded-2xl p-5 text-sm text-slate-600">
+        Bu yerda o'zgartirilgan narx va rasm yo'llari shu brauzerda saqlanadi va
+        sayt sahifasida ko'rinadi. Boshqa qurilmada ko'rinishi uchun
+        o'zgarishlarni HTML faylning <code>base</code> ro'yxatiga ham yozing.
+      </div>
 
- <div class="flex items-center justify-between">
-  <h2 class="text-2xl font-black">Mahsulotlar</h2>
-  <div class="flex gap-2">
-   <button onclick="saveAll()" class="px-4 py-2 rounded-xl cta text-sm font-bold">Hammasini saqlash</button>
-   <button onclick="resetAll()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold">Asl holatga qaytarish</button>
-  </div>
- </div>
- <p id="msg" class="text-sm font-semibold text-cyan-800 h-5"></p>
- <div id="list" class="space-y-4"></div>
-</main>
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-black">Mahsulotlar</h2>
+        <div class="flex gap-2">
+          <button
+            onclick="saveAll()"
+            class="px-4 py-2 rounded-xl cta text-sm font-bold"
+          >
+            Hammasini saqlash
+          </button>
+          <button
+            onclick="resetAll()"
+            class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold"
+          >
+            Asl holatga qaytarish
+          </button>
+        </div>
+      </div>
+      <p id="msg" class="text-sm font-semibold text-cyan-800 h-5"></p>
+      <div id="list" class="space-y-4"></div>
+    </main>
 
-<script>
-const base=[
-{id:1,name:'Roboclin S9',price:5400000,img:'assets/robo-s9.png'},
-{id:2,name:'Roboclin M5',price:4200000,img:'assets/robo-m5.png'},
-{id:3,name:'Roboclin X1 Pro',price:6800000,img:'assets/robo-x1.png'},
-{id:4,name:'Roboclin Lite C2',price:3650000,img:'assets/robo-c2.png'},
-{id:5,name:'Roboclin Aqua V7',price:6150000,img:'assets/robo-v7.png'},
-{id:6,name:'Roboclin Ultra Max',price:7900000,img:'assets/robo-ultra.png'}];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(){try{return JSON.parse(localStorage.getItem('roboclin_overrides')||'{}')}catch(e){return{}}}
-function note(t){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',2500)}
-function render(){
- const ov=load();
- $('list').innerHTML=base.map(b=>{
-  const p=Object.assign({},b,ov[b.id]||{});
-  return `<div class="card rounded-2xl p-4 grid sm:grid-cols-12 gap-4 items-center">
+    <script>
+      const base = [
+        {
+          id: 1,
+          name: "Roboclin S9",
+          price: 5400000,
+          img: "assets/robo-s9.png",
+        },
+        {
+          id: 2,
+          name: "Roboclin M5",
+          price: 4200000,
+          img: "assets/robo-m5.png",
+        },
+        {
+          id: 3,
+          name: "Roboclin X1 Pro",
+          price: 6800000,
+          img: "assets/robo-x1.png",
+        },
+        {
+          id: 4,
+          name: "Roboclin Lite C2",
+          price: 3650000,
+          img: "assets/robo-c2.png",
+        },
+        {
+          id: 5,
+          name: "Roboclin Aqua V7",
+          price: 6150000,
+          img: "assets/robo-v7.png",
+        },
+        {
+          id: 6,
+          name: "Roboclin Ultra Max",
+          price: 7900000,
+          img: "assets/robo-ultra.png",
+        },
+      ];
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      function load() {
+        try {
+          return JSON.parse(localStorage.getItem("roboclin_overrides") || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+      function note(t) {
+        $("msg").textContent = t;
+        setTimeout(() => ($("msg").textContent = ""), 2500);
+      }
+      function render() {
+        const ov = load();
+        $("list").innerHTML = base
+          .map((b) => {
+            const p = Object.assign({}, b, ov[b.id] || {});
+            return `<div class="card rounded-2xl p-4 grid sm:grid-cols-12 gap-4 items-center">
    <div class="sm:col-span-2 h-24 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center overflow-hidden">
     <img src="${esc(p.img)}" alt="" class="max-h-20 object-contain" onerror="this.style.display='none'">
    </div>
    <div class="sm:col-span-3 font-black">${esc(b.name)}</div>
    <label class="sm:col-span-3 text-xs font-bold text-slate-500">Narx (so'm)<input id="price${b.id}" type="number" min="0" value="${p.price}"></label>
    <label class="sm:col-span-4 text-xs font-bold text-slate-500">Rasm yo'li<input id="img${b.id}" value="${esc(p.img)}"></label>
-  </div>`}).join('');
-}
-function saveAll(){
- const ov={};
- for(const b of base){
-  const price=parseInt($('price'+b.id).value,10),img=$('img'+b.id).value.trim();
-  if(!(price>=0)){note('Narx noto\'g\'ri: '+b.name);return}
-  ov[b.id]={price,img:img||b.img};
- }
- try{localStorage.setItem('roboclin_overrides',JSON.stringify(ov));note('Saqlandi');render()}
- catch(e){note('Saqlab bo\'lmadi: brauzer xotirasi o\'chirilgan')}
-}
-function resetAll(){
- if(!confirm('Barcha o\'zgarishlar o\'chirilsinmi?'))return;
- try{localStorage.removeItem('roboclin_overrides')}catch(e){}
- render();note('Asl holatga qaytarildi');
-}
-render();
-</script>
-</body>
+  </div>`;
+          })
+          .join("");
+      }
+      function saveAll() {
+        const ov = {};
+        for (const b of base) {
+          const price = parseInt($("price" + b.id).value, 10),
+            img = $("img" + b.id).value.trim();
+          if (!(price >= 0)) {
+            note("Narx noto'g'ri: " + b.name);
+            return;
+          }
+          ov[b.id] = { price, img: img || b.img };
+        }
+        try {
+          localStorage.setItem("roboclin_overrides", JSON.stringify(ov));
+          note("Saqlandi");
+          render();
+        } catch (e) {
+          note("Saqlab bo'lmadi: brauzer xotirasi o'chirilgan");
+        }
+      }
+      function resetAll() {
+        if (!confirm("Barcha o'zgarishlar o'chirilsinmi?")) return;
+        try {
+          localStorage.removeItem("roboclin_overrides");
+        } catch (e) {}
+        render();
+        note("Asl holatga qaytarildi");
+      }
+      render();
+    </script>
+  </body>
 </html>
